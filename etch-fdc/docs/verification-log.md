@@ -23,7 +23,21 @@
 
 ---
 
-## 기록
+## AI 재현 기록 (작성: Claude Code, 저자 기록 아님)
+
+> 아래는 구현을 도운 AI가 공개 저장소의 재현성을 확인한 기록이다. 저자 본인의 검증은 "기록" 절에 따로 적는다.
+
+- 날짜: 2026-12-03
+- 환경: Windows 11, Python 3.13.13
+- 절차: 공개 저장소를 새 폴더에 `git clone`(커밋 `46f4be5`) → `python scripts/download_data.py` → `python -m pytest -q` → `python src/lam_etch_fdc.py` 순서로 실행
+- 결과:
+  - 데이터 파일 2,170,264 bytes, sha256 `8d4e40f2c692c0a80a3e307665d31207037f52ed4bba89ecad60d8de86aa24c7`. 스크립트에 기록된 값과 일치
+  - 테스트 23개 모두 통과
+  - 다시 만든 `results/summary.json`이 커밋된 파일과 내용이 완전히 같음
+  - 콘솔 `[per_experiment]` 블록: Shewhart 4/21·FA 0/35, Nelson 8규칙 10/21·7/35, EWMA 4/21·2/35, CUSUM 3/21·1/35, T² 11/21·0/35, Q 21/21·6/35, Isolation Forest 1/21·0/35, LOO 한계 8/21·0/35. README 표와 일치
+- 확인하지 못한 것: 원 논문(Wise et al., 1999)의 결함 주입 방식. README의 [해석] 부분은 그대로 열려 있음
+
+## 기록 (저자 작성)
 
 ### 항목 1
 
