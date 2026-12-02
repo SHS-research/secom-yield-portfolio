@@ -1,0 +1,18 @@
+# Data: not redistributed (no explicit redistribution terms on the source page).
+# Get it with: python scripts/download_data.py
+data/*
+!data/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

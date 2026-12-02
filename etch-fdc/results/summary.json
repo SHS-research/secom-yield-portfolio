@@ -1,0 +1,1620 @@
+{
+  "dataset": {
+    "source": "Eigenvector Research, Metal Etch Data (MACHINE_Data.mat)",
+    "url": "https://eigenvector.com/data/Etch/index.html",
+    "citation": "Wise, Gallagher, Butler, White, Barna, J. Chemometrics 13 (1999) 379-396",
+    "n_calibration_normal": 108,
+    "n_fault": 21,
+    "experiments": {
+      "29": 43,
+      "31": 43,
+      "33": 43
+    }
+  },
+  "preprocessing": {
+    "step_used": 4,
+    "features": "per-sensor mean and std over step 4 (19 sensors, Time/Step excluded)",
+    "n_features": 38,
+    "dropped_zero_variance": [],
+    "split": "per experiment, name order, every 3rd normal wafer held out",
+    "n_train_normal": 73,
+    "n_heldout_normal": 35,
+    "default_mode": "per_experiment (subtract each experiment's training-normal mean)"
+  },
+  "settings": {
+    "pca_alpha": 0.01,
+    "pca_var_target": 0.8,
+    "ewma_lambda": 0.2,
+    "ewma_L": 3.0,
+    "cusum_k": 0.5,
+    "cusum_h": 5.0,
+    "key_sensors_univariate": [
+      "TCP Top Pwr",
+      "RF Btm Pwr",
+      "Pressure",
+      "BCl3 Flow",
+      "Cl2 Flow",
+      "He Press"
+    ],
+    "fault_to_sensor": {
+      "TCP": "TCP Top Pwr",
+      "RF": "RF Btm Pwr",
+      "Pr": "Pressure",
+      "BCl3": "BCl3 Flow",
+      "Cl2": "Cl2 Flow",
+      "He": "He Press"
+    }
+  },
+  "results": {
+    "per_experiment": {
+      "univariate": {
+        "per_sensor_rule1": {
+          "TCP Top Pwr": {
+            "limits": {
+              "mu": -0.0,
+              "sigma": 0.7774,
+              "mr_bar": 0.8769,
+              "mr_ucl": 2.8649
+            },
+            "rule1": {
+              "detected": 1,
+              "n_fault": 21,
+              "detection_rate": 0.048,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "RF Btm Pwr": {
+            "limits": {
+              "mu": 0.0,
+              "sigma": 0.2805,
+              "mr_bar": 0.3164,
+              "mr_ucl": 1.0336
+            },
+            "rule1": {
+              "detected": 1,
+              "n_fault": 21,
+              "detection_rate": 0.048,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "Pressure": {
+            "limits": {
+              "mu": 0.0,
+              "sigma": 2.3108,
+              "mr_bar": 2.6066,
+              "mr_ucl": 8.5158
+            },
+            "rule1": {
+              "detected": 4,
+              "n_fault": 21,
+              "detection_rate": 0.19,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "BCl3 Flow": {
+            "limits": {
+              "mu": -0.0,
+              "sigma": 0.0851,
+              "mr_bar": 0.0959,
+              "mr_ucl": 0.3135
+            },
+            "rule1": {
+              "detected": 2,
+              "n_fault": 21,
+              "detection_rate": 0.095,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "Cl2 Flow": {
+            "limits": {
+              "mu": -0.0,
+              "sigma": 0.1243,
+              "mr_bar": 0.1402,
+              "mr_ucl": 0.4579
+            },
+            "rule1": {
+              "detected": 0,
+              "n_fault": 21,
+              "detection_rate": 0.0,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "He Press": {
+            "limits": {
+              "mu": 0.0,
+              "sigma": 0.1395,
+              "mr_bar": 0.1573,
+              "mr_ucl": 0.514
+            },
+            "rule1": {
+              "detected": 0,
+              "n_fault": 21,
+              "detection_rate": 0.0,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          }
+        },
+        "any_key_sensor": {
+          "shewhart_rule1": {
+            "detected": 4,
+            "n_fault": 21,
+            "detection_rate": 0.19,
+            "false_alarms": 0,
+            "n_normal_test": 35,
+            "false_alarm_rate": 0.0
+          },
+          "nelson_all8": {
+            "detected": 10,
+            "n_fault": 21,
+            "detection_rate": 0.476,
+            "false_alarms": 7,
+            "n_normal_test": 35,
+            "false_alarm_rate": 0.2
+          },
+          "ewma": {
+            "detected": 4,
+            "n_fault": 21,
+            "detection_rate": 0.19,
+            "false_alarms": 2,
+            "n_normal_test": 35,
+            "false_alarm_rate": 0.057
+          },
+          "cusum": {
+            "detected": 3,
+            "n_fault": 21,
+            "detection_rate": 0.143,
+            "false_alarms": 1,
+            "n_normal_test": 35,
+            "false_alarm_rate": 0.029
+          }
+        },
+        "nelson_rule_counts": {
+          "TCP Top Pwr": {
+            "rule1": {
+              "on_fault": 1,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "RF Btm Pwr": {
+            "rule1": {
+              "on_fault": 1,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 1,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "Pressure": {
+            "rule1": {
+              "on_fault": 4,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 1,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 2,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 5,
+              "on_normal": 1
+            },
+            "rule6": {
+              "on_fault": 5,
+              "on_normal": 4
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "BCl3 Flow": {
+            "rule1": {
+              "on_fault": 2,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "Cl2 Flow": {
+            "rule1": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 1
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 1
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "He Press": {
+            "rule1": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          }
+        }
+      },
+      "pca": {
+        "n_components": 13,
+        "cum_explained_var": 0.822,
+        "t2_limit": 38.615,
+        "q_limit": 14.322,
+        "limit_method": "T2: F-dist (Tracy-Young-Mason, new obs), Q: Jackson-Mudholkar; alpha=0.01",
+        "train_normal_alarm_rate_either": 0.027,
+        "T2": {
+          "detected": 11,
+          "n_fault": 21,
+          "detection_rate": 0.524,
+          "false_alarms": 0,
+          "n_normal_test": 35,
+          "false_alarm_rate": 0.0
+        },
+        "Q": {
+          "detected": 21,
+          "n_fault": 21,
+          "detection_rate": 1.0,
+          "false_alarms": 6,
+          "n_normal_test": 35,
+          "false_alarm_rate": 0.171
+        },
+        "T2_or_Q": {
+          "detected": 21,
+          "n_fault": 21,
+          "detection_rate": 1.0,
+          "false_alarms": 6,
+          "n_normal_test": 35,
+          "false_alarm_rate": 0.171
+        },
+        "empirical_loo_limits": {
+          "method": "leave-one-out on training normals, 99th percentile",
+          "t2_limit": 659.278,
+          "q_limit": 120.503,
+          "T2_or_Q": {
+            "detected": 8,
+            "n_fault": 21,
+            "detection_rate": 0.381,
+            "false_alarms": 0,
+            "n_normal_test": 35,
+            "false_alarm_rate": 0.0
+          }
+        },
+        "contribution_match_on_detected": {
+          "n_detected": 21,
+          "top1_match": 3,
+          "top3_match": 5,
+          "top1_in_subsystem_posthoc": 8,
+          "labeled_sensor_abs_z_gt3": 2
+        },
+        "contributions": [
+          {
+            "fault": "TCP +50",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 3.2,
+            "Q/lim": 15.98,
+            "top3_sensors": [
+              "RF Load",
+              "RF Phase Err",
+              "He Press"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 9,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 1.9,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "RF -12",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.59,
+            "Q/lim": 2.47,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Load",
+              "RF Pwr"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 17,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.5,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "RF +10",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.45,
+            "Q/lim": 5.41,
+            "top3_sensors": [
+              "Pressure",
+              "RF Load",
+              "RF Phase Err"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 15,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.9,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "Pr +3",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 10.31,
+            "Q/lim": 135.75,
+            "top3_sensors": [
+              "RF Tuner",
+              "RF Load",
+              "Vat Valve"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 4,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -1.2,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "TCP +10",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.35,
+            "Q/lim": 1.37,
+            "top3_sensors": [
+              "RF Load",
+              "He Press",
+              "RF Tuner"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 11,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.8,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "BCl3 +5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.2,
+            "Q/lim": 4.92,
+            "top3_sensors": [
+              "Pressure",
+              "RF Phase Err",
+              "He Press"
+            ],
+            "expected_sensor": "BCl3 Flow",
+            "expected_rank": 9,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.5,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Pr -2",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 10.56,
+            "Q/lim": 48.37,
+            "top3_sensors": [
+              "Pressure",
+              "Vat Valve",
+              "He Press"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 1,
+            "top1_match": true,
+            "top3_match": true,
+            "labeled_sensor_mean_z": 0.6,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Cl2 -5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.57,
+            "Q/lim": 2.07,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Btm Pwr",
+              "RF Phase Err"
+            ],
+            "expected_sensor": "Cl2 Flow",
+            "expected_rank": 11,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.4,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "He Chuck",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.99,
+            "Q/lim": 2.54,
+            "top3_sensors": [
+              "He Press",
+              "RF Tuner",
+              "RF Pwr"
+            ],
+            "expected_sensor": "He Press",
+            "expected_rank": 1,
+            "top1_match": true,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -0.1,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "TCP +30",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 1.32,
+            "Q/lim": 9.42,
+            "top3_sensors": [
+              "RF Load",
+              "RF Tuner",
+              "He Press"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 8,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 1.5,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "Cl2 +5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.32,
+            "Q/lim": 1.45,
+            "top3_sensors": [
+              "RF Tuner",
+              "Pressure",
+              "TCP Top Pwr"
+            ],
+            "expected_sensor": "Cl2 Flow",
+            "expected_rank": 15,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.7,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "RF +8",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 180.79,
+            "Q/lim": 3817.18,
+            "top3_sensors": [
+              "BCl3 Flow",
+              "TCP Load",
+              "RF Btm Pwr"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 3,
+            "top1_match": false,
+            "top3_match": true,
+            "labeled_sensor_mean_z": 16.4,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "BCl3 -5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 247.83,
+            "Q/lim": 4675.07,
+            "top3_sensors": [
+              "BCl3 Flow",
+              "RF Btm Pwr",
+              "RF Pwr"
+            ],
+            "expected_sensor": "BCl3 Flow",
+            "expected_rank": 1,
+            "top1_match": true,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -283.0,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Pr +2",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 7.19,
+            "Q/lim": 41.19,
+            "top3_sensors": [
+              "RF Load",
+              "Vat Valve",
+              "RF Tuner"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 10,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -1.0,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "TCP -20",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 2.4,
+            "Q/lim": 4.86,
+            "top3_sensors": [
+              "RF Tuner",
+              "RF Load",
+              "TCP Top Pwr"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 3,
+            "top1_match": false,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -0.3,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "TCP -15",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.98,
+            "Q/lim": 5.27,
+            "top3_sensors": [
+              "RF Load",
+              "RF Tuner",
+              "TCP Load"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 18,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 1.2,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "Cl2 -10",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.63,
+            "Q/lim": 3.92,
+            "top3_sensors": [
+              "Pressure",
+              "RF Btm Pwr",
+              "Vat Valve"
+            ],
+            "expected_sensor": "Cl2 Flow",
+            "expected_rank": 15,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.1,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "RF -12",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.46,
+            "Q/lim": 3.65,
+            "top3_sensors": [
+              "RF Pwr",
+              "RF Load",
+              "He Press"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 14,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.4,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "BCl3 +10",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 2.96,
+            "Q/lim": 7.29,
+            "top3_sensors": [
+              "Pressure",
+              "Vat Valve",
+              "RF Tuner"
+            ],
+            "expected_sensor": "BCl3 Flow",
+            "expected_rank": 16,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.4,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Pr +1",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 1.68,
+            "Q/lim": 8.88,
+            "top3_sensors": [
+              "RF Load",
+              "He Press",
+              "Vat Valve"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 8,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.2,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "TCP +20",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 1.38,
+            "Q/lim": 5.0,
+            "top3_sensors": [
+              "RF Load",
+              "RF Phase Err",
+              "He Press"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 12,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -2.2,
+            "top1_in_subsystem": false
+          }
+        ],
+        "roc_auc_fault_vs_heldout_normal": 1.0
+      },
+      "isolation_forest": {
+        "threshold_rule": "99th percentile of training-normal anomaly score",
+        "detected": 1,
+        "n_fault": 21,
+        "detection_rate": 0.048,
+        "false_alarms": 0,
+        "n_normal_test": 35,
+        "false_alarm_rate": 0.0,
+        "roc_auc_fault_vs_heldout_normal": 0.947
+      }
+    },
+    "global": {
+      "univariate": {
+        "per_sensor_rule1": {
+          "TCP Top Pwr": {
+            "limits": {
+              "mu": 349.4476,
+              "sigma": 0.7774,
+              "mr_bar": 0.8769,
+              "mr_ucl": 2.8649
+            },
+            "rule1": {
+              "detected": 1,
+              "n_fault": 21,
+              "detection_rate": 0.048,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "RF Btm Pwr": {
+            "limits": {
+              "mu": 133.2922,
+              "sigma": 0.2805,
+              "mr_bar": 0.3164,
+              "mr_ucl": 1.0336
+            },
+            "rule1": {
+              "detected": 1,
+              "n_fault": 21,
+              "detection_rate": 0.048,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "Pressure": {
+            "limits": {
+              "mu": 1206.5701,
+              "sigma": 2.3108,
+              "mr_bar": 2.6066,
+              "mr_ucl": 8.5158
+            },
+            "rule1": {
+              "detected": 21,
+              "n_fault": 21,
+              "detection_rate": 1.0,
+              "false_alarms": 35,
+              "n_normal_test": 35,
+              "false_alarm_rate": 1.0
+            }
+          },
+          "BCl3 Flow": {
+            "limits": {
+              "mu": 751.5538,
+              "sigma": 0.0851,
+              "mr_bar": 0.0959,
+              "mr_ucl": 0.3135
+            },
+            "rule1": {
+              "detected": 2,
+              "n_fault": 21,
+              "detection_rate": 0.095,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "Cl2 Flow": {
+            "limits": {
+              "mu": 753.1721,
+              "sigma": 0.1243,
+              "mr_bar": 0.1402,
+              "mr_ucl": 0.4579
+            },
+            "rule1": {
+              "detected": 0,
+              "n_fault": 21,
+              "detection_rate": 0.0,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          },
+          "He Press": {
+            "limits": {
+              "mu": 100.5993,
+              "sigma": 0.1395,
+              "mr_bar": 0.1573,
+              "mr_ucl": 0.514
+            },
+            "rule1": {
+              "detected": 0,
+              "n_fault": 21,
+              "detection_rate": 0.0,
+              "false_alarms": 0,
+              "n_normal_test": 35,
+              "false_alarm_rate": 0.0
+            }
+          }
+        },
+        "any_key_sensor": {
+          "shewhart_rule1": {
+            "detected": 21,
+            "n_fault": 21,
+            "detection_rate": 1.0,
+            "false_alarms": 35,
+            "n_normal_test": 35,
+            "false_alarm_rate": 1.0
+          },
+          "nelson_all8": {
+            "detected": 21,
+            "n_fault": 21,
+            "detection_rate": 1.0,
+            "false_alarms": 35,
+            "n_normal_test": 35,
+            "false_alarm_rate": 1.0
+          },
+          "ewma": {
+            "detected": 21,
+            "n_fault": 21,
+            "detection_rate": 1.0,
+            "false_alarms": 35,
+            "n_normal_test": 35,
+            "false_alarm_rate": 1.0
+          },
+          "cusum": {
+            "detected": 19,
+            "n_fault": 21,
+            "detection_rate": 0.905,
+            "false_alarms": 35,
+            "n_normal_test": 35,
+            "false_alarm_rate": 1.0
+          }
+        },
+        "nelson_rule_counts": {
+          "TCP Top Pwr": {
+            "rule1": {
+              "on_fault": 1,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "RF Btm Pwr": {
+            "rule1": {
+              "on_fault": 1,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 1,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "Pressure": {
+            "rule1": {
+              "on_fault": 21,
+              "on_normal": 35
+            },
+            "rule2": {
+              "on_fault": 9,
+              "on_normal": 14
+            },
+            "rule3": {
+              "on_fault": 2,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 21,
+              "on_normal": 29
+            },
+            "rule6": {
+              "on_fault": 21,
+              "on_normal": 23
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 15,
+              "on_normal": 20
+            }
+          },
+          "BCl3 Flow": {
+            "rule1": {
+              "on_fault": 2,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "Cl2 Flow": {
+            "rule1": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 1
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          },
+          "He Press": {
+            "rule1": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule2": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule3": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule4": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule5": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule6": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule7": {
+              "on_fault": 0,
+              "on_normal": 0
+            },
+            "rule8": {
+              "on_fault": 0,
+              "on_normal": 0
+            }
+          }
+        }
+      },
+      "pca": {
+        "n_components": 11,
+        "cum_explained_var": 0.804,
+        "t2_limit": 32.996,
+        "q_limit": 15.664,
+        "limit_method": "T2: F-dist (Tracy-Young-Mason, new obs), Q: Jackson-Mudholkar; alpha=0.01",
+        "train_normal_alarm_rate_either": 0.027,
+        "T2": {
+          "detected": 5,
+          "n_fault": 21,
+          "detection_rate": 0.238,
+          "false_alarms": 0,
+          "n_normal_test": 35,
+          "false_alarm_rate": 0.0
+        },
+        "Q": {
+          "detected": 18,
+          "n_fault": 21,
+          "detection_rate": 0.857,
+          "false_alarms": 5,
+          "n_normal_test": 35,
+          "false_alarm_rate": 0.143
+        },
+        "T2_or_Q": {
+          "detected": 18,
+          "n_fault": 21,
+          "detection_rate": 0.857,
+          "false_alarms": 5,
+          "n_normal_test": 35,
+          "false_alarm_rate": 0.143
+        },
+        "empirical_loo_limits": {
+          "method": "leave-one-out on training normals, 99th percentile",
+          "t2_limit": 118.011,
+          "q_limit": 275.641,
+          "T2_or_Q": {
+            "detected": 3,
+            "n_fault": 21,
+            "detection_rate": 0.143,
+            "false_alarms": 0,
+            "n_normal_test": 35,
+            "false_alarm_rate": 0.0
+          }
+        },
+        "contribution_match_on_detected": {
+          "n_detected": 18,
+          "top1_match": 2,
+          "top3_match": 6,
+          "top1_in_subsystem_posthoc": 10,
+          "labeled_sensor_abs_z_gt3": 2
+        },
+        "contributions": [
+          {
+            "fault": "TCP +50",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.23,
+            "Q/lim": 2.58,
+            "top3_sensors": [
+              "RF Load",
+              "RF Btm Pwr",
+              "TCP Tuner"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 9,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 1.8,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "RF -12",
+            "detected": false,
+            "statistic_used": "Q",
+            "T2/lim": 0.27,
+            "Q/lim": 0.89,
+            "top3_sensors": [
+              "Vat Valve",
+              "TCP Load",
+              "TCP Rfl Pwr"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 11,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.5,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "RF +10",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.22,
+            "Q/lim": 1.58,
+            "top3_sensors": [
+              "Pressure",
+              "RF Load",
+              "TCP Top Pwr"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 15,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.9,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "Pr +3",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 4.24,
+            "Q/lim": 55.46,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Tuner",
+              "Pressure"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 3,
+            "top1_match": false,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -1.2,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "TCP +10",
+            "detected": false,
+            "statistic_used": "Q",
+            "T2/lim": 0.1,
+            "Q/lim": 0.96,
+            "top3_sensors": [
+              "Cl2 Flow",
+              "He Press",
+              "BCl3 Flow"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 6,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.8,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "BCl3 +5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.12,
+            "Q/lim": 1.71,
+            "top3_sensors": [
+              "Pressure",
+              "He Press",
+              "RF Phase Err"
+            ],
+            "expected_sensor": "BCl3 Flow",
+            "expected_rank": 17,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.8,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Pr -2",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 1.91,
+            "Q/lim": 15.51,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Pwr",
+              "Endpt A"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 7,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.6,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Cl2 -5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.32,
+            "Q/lim": 1.21,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Btm Pwr",
+              "He Press"
+            ],
+            "expected_sensor": "Cl2 Flow",
+            "expected_rank": 6,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.5,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "He Chuck",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.67,
+            "Q/lim": 2.94,
+            "top3_sensors": [
+              "He Press",
+              "RF Tuner",
+              "RF Pwr"
+            ],
+            "expected_sensor": "He Press",
+            "expected_rank": 1,
+            "top1_match": true,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -0.0,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "TCP +30",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.09,
+            "Q/lim": 2.17,
+            "top3_sensors": [
+              "RF Tuner",
+              "Endpt A",
+              "RF Load"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 11,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 1.3,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "Cl2 +5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.23,
+            "Q/lim": 1.09,
+            "top3_sensors": [
+              "RF Tuner",
+              "TCP Top Pwr",
+              "Vat Valve"
+            ],
+            "expected_sensor": "Cl2 Flow",
+            "expected_rank": 4,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.7,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "RF +8",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 202.61,
+            "Q/lim": 3299.69,
+            "top3_sensors": [
+              "BCl3 Flow",
+              "RF Btm Pwr",
+              "Cl2 Flow"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 2,
+            "top1_match": false,
+            "top3_match": true,
+            "labeled_sensor_mean_z": 16.3,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "BCl3 -5",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 295.41,
+            "Q/lim": 3972.02,
+            "top3_sensors": [
+              "BCl3 Flow",
+              "RF Btm Pwr",
+              "TCP Phase Err"
+            ],
+            "expected_sensor": "BCl3 Flow",
+            "expected_rank": 1,
+            "top1_match": true,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -275.1,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Pr +2",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 1.56,
+            "Q/lim": 15.88,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Tuner",
+              "RF Load"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 5,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.9,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "TCP -20",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.46,
+            "Q/lim": 3.49,
+            "top3_sensors": [
+              "RF Impedance",
+              "RF Phase Err",
+              "TCP Top Pwr"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 3,
+            "top1_match": false,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -0.4,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "TCP -15",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.25,
+            "Q/lim": 1.52,
+            "top3_sensors": [
+              "RF Impedance",
+              "BCl3 Flow",
+              "Cl2 Flow"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 7,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 1.4,
+            "top1_in_subsystem": false
+          },
+          {
+            "fault": "Cl2 -10",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.18,
+            "Q/lim": 1.89,
+            "top3_sensors": [
+              "Vat Valve",
+              "BCl3 Flow",
+              "RF Btm Pwr"
+            ],
+            "expected_sensor": "Cl2 Flow",
+            "expected_rank": 13,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": -0.1,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "RF -12",
+            "detected": false,
+            "statistic_used": "Q",
+            "T2/lim": 0.38,
+            "Q/lim": 0.91,
+            "top3_sensors": [
+              "RF Pwr",
+              "TCP Phase Err",
+              "BCl3 Flow"
+            ],
+            "expected_sensor": "RF Btm Pwr",
+            "expected_rank": 7,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.5,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "BCl3 +10",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.73,
+            "Q/lim": 4.91,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Impedance",
+              "RF Phase Err"
+            ],
+            "expected_sensor": "BCl3 Flow",
+            "expected_rank": 17,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 0.4,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "Pr +1",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.5,
+            "Q/lim": 2.65,
+            "top3_sensors": [
+              "Vat Valve",
+              "RF Pwr",
+              "RF Load"
+            ],
+            "expected_sensor": "Pressure",
+            "expected_rank": 18,
+            "top1_match": false,
+            "top3_match": false,
+            "labeled_sensor_mean_z": 1.2,
+            "top1_in_subsystem": true
+          },
+          {
+            "fault": "TCP +20",
+            "detected": true,
+            "statistic_used": "Q",
+            "T2/lim": 0.32,
+            "Q/lim": 1.19,
+            "top3_sensors": [
+              "RF Load",
+              "TCP Phase Err",
+              "TCP Top Pwr"
+            ],
+            "expected_sensor": "TCP Top Pwr",
+            "expected_rank": 3,
+            "top1_match": false,
+            "top3_match": true,
+            "labeled_sensor_mean_z": -1.9,
+            "top1_in_subsystem": false
+          }
+        ],
+        "roc_auc_fault_vs_heldout_normal": 0.974
+      },
+      "isolation_forest": {
+        "threshold_rule": "99th percentile of training-normal anomaly score",
+        "detected": 1,
+        "n_fault": 21,
+        "detection_rate": 0.048,
+        "false_alarms": 0,
+        "n_normal_test": 35,
+        "false_alarm_rate": 0.0,
+        "roc_auc_fault_vs_heldout_normal": 0.837
+      }
+    }
+  }
+}
