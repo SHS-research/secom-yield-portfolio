@@ -41,11 +41,13 @@
 
 ### 항목 1
 
-- 날짜:
-- 실행한 명령:
-- 확인한 수치:
-- 다시 유도한 결정:
-- 관찰 / README와 다른 점:
+- 날짜: 2026-12-03
+- 실행한 명령: `python src/lam_etch_fdc.py` (본인 PC에서 직접 실행)
+- 확인한 수치 (터미널 출력 그대로):
+  - `[per_experiment]`: Shewhart 4/21·FA 0/35, Nelson 8규칙 10/21·FA 7/35, EWMA 4/21·FA 2/35, CUSUM 3/21·FA 1/35, PCA T² 11/21·FA 0/35, PCA Q 21/21·FA 6/35, Isolation Forest 1/21·FA 0/35 (AUC PCA 1.0 vs IF 0.947), 기여도 top1 3/21·top3 5/21, 라벨 센서 |z|>3 2/21, LOO 한계 8/21·FA 0/35 (학습 정상 경보율 0.027)
+  - `[global]` (실험별 중심화 없음): Shewhart·Nelson·EWMA 21/21·FA 35/35, CUSUM 19/21·FA 35/35, PCA T² 5/21·FA 0/35, PCA Q 18/21·FA 5/35, Isolation Forest 1/21·FA 0/35 (AUC PCA 0.974 vs IF 0.837), LOO 한계 3/21·FA 0/35
+- 다시 유도한 결정: (작성 예정)
+- 관찰 / README와 다른 점: README 표의 수치와 모두 같음
 
 ### 항목 2
 
